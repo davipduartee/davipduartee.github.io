@@ -3,291 +3,326 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Davi Duarte · IA, agentes e automações</title>
-<meta name="description" content="Davi Pereira Duarte: estudante de Engenharia de Software, fundador da DL Company. Agentes de IA, orquestração, automações e liderança de equipes de inovação.">
+<title>Davi Duarte | Portfólio</title>
+<meta name="description" content="Davi Pereira Duarte: estudante de Engenharia de Software e fundador da DL Company. Agentes de IA, orquestração, automações e liderança de equipes de inovação.">
 <meta property="og:title" content="Davi Duarte · IA, agentes e automações">
 <meta property="og:description" content="Agentes de IA, orquestração, automações e liderança de equipes de inovação. São Luís, MA.">
 <meta property="og:image" content="https://davipduartee.github.io/assets/og.png">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f1e9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f3efe6; --ink:#16130f; --muted:#6b6358; --line:#d8d0c2;
-  --hot:#ff4d1a; --hot2:#ffb21a; --card:#fbf8f2;
+  --bg:#f6f1e9; --bg2:#efe7da; --ink:#1b1712; --text:#3d362d; --muted:#7a7064;
+  --line:#ddd2c1; --hot:#e8501d; --hot-soft:#fbe3d6; --dark:#1f1a15;
+  --pad:clamp(20px,5vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
-  background-image:radial-gradient(#0000000f 1px,transparent 1px);background-size:22px 22px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
-.mono{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:"JetBrains Mono",monospace}
+.eyebrow{font:500 .74rem/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--hot)}
+h1,h2,h3{font-family:"Inter Tight",sans-serif;color:var(--ink);letter-spacing:-.035em;line-height:1}
 
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
-nav .logo{font-family:Fraunces,serif;font-weight:900;font-size:1.25rem;text-decoration:none}
-nav .logo span{color:var(--hot)}
-nav ul{display:flex;gap:26px;list-style:none}
-nav ul a{text-decoration:none;color:var(--muted)}
-nav ul a:hover{color:var(--ink)}
-.status{display:inline-flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:#1fbf5c;box-shadow:0 0 0 0 #1fbf5c88;animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px #1fbf5c00}100%{box-shadow:0 0 0 0 #1fbf5c00}}
+/* ---------- nav ---------- */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.mark{width:38px;height:38px;border:1.5px solid var(--ink);display:grid;place-items:center;font:500 .8rem "JetBrains Mono",monospace;text-decoration:none;color:var(--ink)}
+.menu{display:flex;gap:28px;list-style:none}
+.menu a{text-decoration:none;font-weight:600;color:var(--ink);background:linear-gradient(var(--hot),var(--hot)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.menu a:hover{background-size:100% 2px}
+.burger{display:none;width:42px;height:42px;border:1.5px solid var(--ink);background:none;cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:var(--ink);transition:.25s}
+.burger span{top:19px}.burger span::before{left:0;right:0;top:-7px}.burger span::after{left:0;right:0;top:7px}
+.open .burger span{background:transparent}
+.open .burger span::before{top:0;transform:rotate(45deg)}
+.open .burger span::after{top:0;transform:rotate(-45deg)}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:70px 0 50px}
-.me{display:flex;align-items:center;gap:16px;margin-bottom:22px}
-.me img{width:76px;height:76px;object-fit:cover;object-position:50% 20%;border-radius:16px;border:1.5px solid var(--ink);background:#fff;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--hot)}
-.hero h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(3rem,7.4vw,6.4rem);line-height:.92;letter-spacing:-.03em}
-.hero h1 em{font-style:italic;font-weight:400;color:var(--hot)}
-.hero p.lead{margin-top:24px;font-size:1.15rem;max-width:520px;color:#3a342c}
-.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;transition:.2s}
-.btn.fill{background:var(--ink);color:var(--paper)}
-.btn:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--hot)}
-.graph{background:var(--ink);border-radius:22px;padding:18px;color:#efe8dc;position:relative;overflow:hidden}
-.graph .mono{color:#a99f90;display:flex;justify-content:space-between}
-.graph svg{width:100%;height:auto;display:block;margin-top:8px}
-.graph .log{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:#cfc6b6;height:58px;overflow:hidden;border-top:1px dashed #3a342c;padding-top:8px;margin-top:6px}
-.graph .log b{color:var(--hot2);font-weight:600}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border:1px solid var(--line);border-radius:50%;left:-260px;top:-200px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;min-height:calc(100svh - 64px);padding-block:56px}
+.hero h1{font-size:clamp(3.2rem,9vw,6.6rem);font-weight:800;margin:18px 0 18px}
+.hero .role{font:700 clamp(1.15rem,2.4vw,1.45rem)/1.3 "Inter Tight",sans-serif;color:var(--hot);letter-spacing:-.01em}
+.hero p.lead{margin-top:14px;font-size:clamp(1.05rem,2vw,1.2rem);max-width:520px}
+.hero .go{display:inline-flex;gap:8px;margin-top:30px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--hot);padding-bottom:2px}
+.hero .go:hover{color:var(--hot)}
+.chipline{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chipline span{font:500 .72rem "JetBrains Mono",monospace;border:1px solid var(--line);background:#fff8;padding:5px 9px}
 
-/* marquee */
-.ticker{border-block:1.5px solid var(--ink);overflow:hidden;background:var(--hot);color:var(--ink)}
-.ticker div{display:flex;gap:42px;white-space:nowrap;padding:12px 0;animation:roll 32s linear infinite;font-family:Fraunces,serif;font-weight:700;font-size:1.3rem}
-@keyframes roll{to{transform:translateX(-50%)}}
+.photo{position:relative;justify-self:center;width:min(100%,420px)}
+.photo .frame{position:relative;z-index:1;background:var(--dark);padding:22px;border:1px solid #000}
+.photo .frame::before{content:"";position:absolute;inset:10px;border:1px solid #ffffff22;pointer-events:none}
+.photo img{aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;background:#fff;width:100%}
+.photo .cap{font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#d9cfc0;padding-top:12px}
+.photo .shadow{position:absolute;inset:18px -18px -18px 18px;background:var(--hot);z-index:0}
+.photo .grid{position:absolute;inset:-34px -34px auto auto;width:110px;height:110px;z-index:0;
+  background-image:radial-gradient(var(--ink) 1.3px,transparent 1.3px);background-size:14px 14px;opacity:.35}
 
-section{padding:90px 0 20px}
-.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px;border-bottom:1.5px solid var(--ink);padding-bottom:14px}
-.sec-head .n{font-family:"JetBrains Mono",monospace;color:var(--hot);font-weight:600}
-.sec-head h2{font-family:Fraunces,serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.02em}
+/* ---------- sections ---------- */
+section{padding:clamp(72px,10vw,120px) 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.head h2{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;margin-top:14px}
+.head p{max-width:440px}
+.term{display:inline-block;margin-top:16px;font:400 .86rem "JetBrains Mono",monospace;color:var(--ink);background:var(--hot-soft);border-left:2px solid var(--hot);padding:8px 14px}
+.term::before{content:"›_ ";color:var(--hot)}
 
-/* lead roles */
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.role{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:24px;position:relative;transition:.25s}
-.role:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
-.role .tag{display:inline-block;background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:999px}
-.role h3{font-family:Fraunces,serif;font-size:1.55rem;margin:16px 0 6px;line-height:1.1}
-.role .org{color:var(--muted);font-size:.9rem;margin-bottom:12px}
-.role p{font-size:.95rem}
-.role .big{position:absolute;top:18px;right:20px;font-family:Fraunces,serif;font-weight:900;font-size:2.4rem;color:var(--hot);line-height:1}
+/* sobre */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.about h2{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;margin-top:14px}
+.about .txt p+p{margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.stats div{background:var(--bg);padding:16px}
+.stats b{display:block;font:800 1.7rem/1 "Inter Tight",sans-serif;color:var(--ink);letter-spacing:-.03em}
+.stats span{font-size:.85rem;color:var(--muted)}
 
-/* spec sheets */
-.specs{display:grid;gap:16px}
-.spec{display:grid;grid-template-columns:90px 1fr 300px;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
-.spec .idx{font-family:Fraunces,serif;font-size:2.6rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--ink);line-height:1}
-.spec h3{font-family:Fraunces,serif;font-size:1.7rem;line-height:1.1;margin-bottom:8px}
-.spec p{color:#3a342c}
-.spec dl{font-family:"JetBrains Mono",monospace;font-size:.76rem;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}
-.spec dl div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px dashed var(--line)}
-.spec dl div:last-child{border:0}
-.spec dt{color:var(--muted);text-transform:uppercase}
-.spec dd{text-align:right;font-weight:600}
-.spec:hover .idx{color:var(--hot);-webkit-text-stroke-color:var(--hot)}
+/* liderança + projetos (linhas) */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:24px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line);transition:background .2s}
+.row .n{font:500 .8rem "JetBrains Mono",monospace;color:var(--hot);padding-top:8px}
+.row h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:700}
+.row .org{font:500 .74rem "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 0 10px}
+.row p{max-width:640px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:320px}
+.tags span{font:500 .72rem "JetBrains Mono",monospace;border:1px solid var(--line);background:var(--bg);padding:5px 9px;white-space:nowrap}
+.badge{display:inline-block;font:500 .66rem "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:3px 8px;margin-left:10px;vertical-align:middle}
+.row:hover h3{color:var(--hot)}
 
-/* stack */
-.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--card)}
-.stack .col{padding:22px;border-right:1px solid var(--line)}
-.stack .col:last-child{border:0}
-.stack h4{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--hot);text-transform:uppercase;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{border:1px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:.84rem}
+/* tecnologias */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stack div{background:var(--bg);padding:22px}
+.stack h4{font:500 .72rem "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--hot);margin-bottom:14px}
+.stack ul{list-style:none;display:grid;gap:6px}
+.stack li{font-weight:600;color:var(--ink)}
 
-/* certs */
-.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.cert{border-top:4px solid var(--ink);padding-top:14px}
-.cert b{display:block;font-family:Fraunces,serif;font-size:1.15rem;line-height:1.2;margin:6px 0}
-.cert span{color:var(--muted);font-size:.88rem}
+/* certificações */
+.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cert{background:var(--bg);border:1px solid var(--line);padding:20px 22px;border-left:3px solid var(--hot)}
+.cert b{display:block;font:700 1.15rem/1.25 "Inter Tight",sans-serif;color:var(--ink);letter-spacing:-.01em}
+.cert span{font-size:.9rem;color:var(--muted)}
 
-/* contact */
-.contact{background:var(--ink);color:var(--paper);border-radius:28px;padding:60px 50px;margin:90px 0 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:end}
-.contact h2{font-family:Fraunces,serif;font-size:clamp(2.2rem,5vw,4rem);line-height:.95;font-weight:900}
-.contact h2 em{color:var(--hot);font-weight:400}
-.contact .links{display:grid;gap:10px}
-.contact .links a{display:flex;justify-content:space-between;border-bottom:1px solid #3a342c;padding:12px 0;text-decoration:none;font-size:1.05rem}
-.contact .links a:hover{color:var(--hot2)}
-footer{padding:0 0 40px;color:var(--muted)}
+/* contato */
+.contact{background:var(--dark);color:#e9e1d4;border-top:0}
+.contact h2{color:#fff}
+.contact .term{background:#2c251e;color:#f3ebdd}
+.contact .head p{color:#c9bfb0}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.links a{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-decoration:none;border:1px solid #3a3229;padding:18px;transition:.2s}
+.links a:hover{border-color:var(--hot);background:#2a231c}
+.links .ic{width:44px;height:44px;display:grid;place-items:center;border:1px solid #4a4036;font:500 .8rem "JetBrains Mono",monospace;color:var(--hot)}
+.links b{display:block;color:#fff;font-family:"Inter Tight",sans-serif}
+.links small{color:#a99f90;font-size:.85rem}
+footer{background:var(--dark);color:#8c8275;border-top:1px solid #3a3229;padding:22px 0;font:400 .75rem "JetBrains Mono",monospace}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-.reveal{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.on{opacity:1;transform:none}
 
+/* ---------- celular ---------- */
 @media (max-width:900px){
-  .hero,.contact{grid-template-columns:1fr}
-  .roles,.certs{grid-template-columns:1fr 1fr}
+  .menu{position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);
+    transform:translateY(-120%);transition:transform .3s;z-index:-1}
+  .menu a{display:block;padding:18px var(--pad);border-top:1px solid var(--line);background:none}
+  .open .menu{transform:none}
+  .burger{display:block}
+  .hero .wrap{grid-template-columns:1fr;min-height:auto;gap:44px;padding-block:40px 64px}
+  .hero .photo{order:-1;width:min(68%,280px);margin-right:18px}
+  .head,.about{grid-template-columns:1fr;gap:18px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .row .n{padding:0}
+  .tags{justify-content:flex-start;max-width:none;margin-top:10px}
   .stack{grid-template-columns:1fr 1fr}
-  .spec{grid-template-columns:1fr}
-  .spec .idx{font-size:2rem}
-  nav ul{display:none}
+  .certs,.links{grid-template-columns:1fr}
 }
-@media (max-width:560px){.roles,.certs,.stack{grid-template-columns:1fr}.contact{padding:40px 26px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){
+  body{font-size:16px}
+  .stack{grid-template-columns:1fr}
+  .stats b{font-size:1.35rem}
+  .badge{display:table;margin:8px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="logo" href="#">davi<span>.</span>duarte</a>
-  <ul class="mono">
-    <li><a href="#lideranca">Liderança</a></li>
-    <li><a href="#projetos">Projetos</a></li>
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#contato">Contato</a></li>
-  </ul>
-  <span class="status mono"><i class="dot"></i>aberto a estágio</span>
-</div></nav>
-
-<header class="wrap hero">
-  <div class="reveal">
-    <div class="me">
-      <img src="assets/davi.jpg" alt="Foto de Davi Pereira Duarte" width="76" height="76">
-      <p class="mono" style="color:var(--muted)">Davi Pereira Duarte<br>São Luís, MA · Eng. de Software · 1º período</p>
-    </div>
-    <h1>Eu coloco <em>IA</em> pra trabalhar dentro das empresas.</h1>
-    <p class="lead">Sou o Davi. Construo agentes de IA, automações e integrações. Fundei a DL Company e lidero equipes de inovação, sempre na frente da operação: do contato com o cliente até a entrega.</p>
-    <div class="cta">
-      <a class="btn fill" href="#projetos">Ver projetos ↓</a>
-      <a class="btn" href="assets/Curriculo_Davi_Pereira_Duarte.pdf" download>Baixar currículo</a>
-    </div>
-  </div>
-
-  <div class="graph reveal" aria-label="Diagrama animado de orquestração de agentes">
-    <div class="mono"><span>orquestrador.live</span><span>7 agentes</span></div>
-    <svg viewBox="0 0 400 300" id="g"></svg>
-    <div class="log" id="log"></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="mark" href="#" aria-label="Início">DD</a>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#lideranca">Liderança</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#tecnologias">Tecnologias</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
-
-<main class="wrap">
-
-<section id="lideranca">
-  <div class="sec-head reveal"><span class="n">01</span><h2>Três equipes, um papel: liderar.</h2></div>
-  <div class="roles">
-    <article class="role reveal">
-      <span class="big">M31</span>
-      <span class="tag mono">agora</span>
-      <h3>Manual de Sobrevivência do Aluno</h3>
-      <div class="org">TechX · Universidade CEUMA</div>
-      <p>Lidero a equipe e a operação, e faço o contato com os setores da universidade. Estamos fazendo um totem de localização pra orientar calouros e professores novos no campus.</p>
-    </article>
-    <article class="role reveal">
-      <span class="big">360°</span>
-      <span class="tag mono">out. 2026</span>
-      <h3>Kaizen DO · MILITECH</h3>
-      <div class="org">Vale · Estrada de Ferro Carajás</div>
-      <p>Uma semana dentro da Vale. Criamos uma régua de nivelamento de solda 360° com LED de tolerância, prototipada em impressão 3D e apresentada à banca.</p>
-    </article>
-    <article class="role reveal">
-      <span class="big">70h</span>
-      <span class="tag mono">ago–nov 2026</span>
-      <h3>Acqua Inovare</h3>
-      <div class="org">Sebrae Startup Supernova</div>
-      <p>Startup de monitoramento da água para comunidades pesqueiras da Grande São Luís. Liderei o time de 4 pessoas até o pitch final.</p>
-    </article>
-  </div>
-</section>
-
-<section id="projetos">
-  <div class="sec-head reveal"><span class="n">02</span><h2>Fichas técnicas</h2></div>
-  <div class="specs" id="specs"></div>
-</section>
-
-<section id="stack">
-  <div class="sec-head reveal"><span class="n">03</span><h2>O que tem no motor</h2></div>
-  <div class="stack reveal">
-    <div class="col"><h4>IA</h4><div class="chips"><span>Agentes de IA</span><span>Orquestração</span><span>Prompt engineering</span><span>Context engineering</span><span>GraphRAG</span><span>MCP</span><span>APIs de LLM</span><span>Claude Code</span></div></div>
-    <div class="col"><h4>Automação</h4><div class="chips"><span>n8n</span><span>Webhooks</span><span>WhatsApp Cloud API</span><span>APIs REST</span><span>Google APIs</span><span>Kommo CRM</span></div></div>
-    <div class="col"><h4>Web</h4><div class="chips"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>Figma</span><span>Git</span></div></div>
-    <div class="col"><h4>Negócio</h4><div class="chips"><span>Liderança</span><span>Contato com cliente</span><span>Identidade visual</span><span>Tráfego pago</span><span>Impressão 3D</span><span>Pitch</span></div></div>
-  </div>
-</section>
-
-<section>
-  <div class="sec-head reveal"><span class="n">04</span><h2>Certificações</h2></div>
-  <div class="certs">
-    <div class="cert reveal"><span class="mono">Sebrae · 2026</span><b>Startup Supernova, 2ª temporada</b><span>70h · empreendedorismo e inovação</span></div>
-    <div class="cert reveal"><span class="mono">CEUMA · 2026</span><b>Maratona de Programação TechX</b><span>Lógica de programação em Python</span></div>
-    <div class="cert reveal"><span class="mono">Seeds / Oxygeni · 2026</span><b>OxyCamp: Figma, HTML, CSS e JS</b><span>20h · destaque em CSS</span></div>
-    <div class="cert reveal"><span class="mono">Coursera · 2026</span><b>Design de Experiência e Prototipação</b><span>UX, wireframes e protótipos</span></div>
-  </div>
-</section>
-
-<div class="contact reveal" id="contato">
-  <h2>Tem um processo que dá pra <em>automatizar?</em></h2>
-  <div class="links">
-    <a href="mailto:davipduartee@gmail.com">E-mail <span>→</span></a>
-    <a href="https://www.linkedin.com/in/davi-pereira-duarte-987a04406" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-    <a href="https://github.com/davipduartee" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-    <a href="assets/Curriculo_Davi_Pereira_Duarte.pdf" download>Currículo PDF <span>↓</span></a>
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">IA aplicada a negócios / São Luís, Maranhão</span>
+      <h1>Davi<br>Duarte</h1>
+      <div class="role">Agentes de IA, automações e liderança de equipes.</div>
+      <p class="lead">Estudante de Engenharia de Software e fundador da DL Company. Coloco IA pra trabalhar dentro das empresas e fico na frente da operação, do contato com o cliente até a entrega.</p>
+      <div class="chipline"><span>Agentes de IA</span><span>Orquestração</span><span>GraphRAG</span><span>MCP</span><span>n8n</span></div>
+      <a class="go" href="#projetos">Conheça meus projetos ↓</a>
+    </div>
+    <figure class="photo reveal">
+      <div class="grid"></div>
+      <div class="shadow"></div>
+      <div class="frame">
+        <img src="assets/davi.jpg" alt="Davi Pereira Duarte de braços cruzados, com camiseta TechX" width="400" height="500">
+        <figcaption class="cap">Davi Duarte / IA e automações</figcaption>
+      </div>
+    </figure>
   </div>
 </div>
+
+<section id="sobre" class="alt">
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="eyebrow">01 / Sobre</span>
+      <h2>Do problema real ao agente rodando.</h2>
+    </div>
+    <div class="txt reveal">
+      <p>Estou no 1º período de Engenharia de Software na Universidade CEUMA (Oxygeni Hub). Construo agentes de IA, automações e integrações com Python, n8n, APIs de LLM e MCP. No dia a dia, trabalho com prompt e context engineering.</p>
+      <p>Na DL Company implemento IA e crio identidade visual pra empresas. Nos programas de inovação, lidero as equipes: converso com quem vive o problema, organizo o time e entrego a solução.</p>
+      <span class="term">const foco = 'IA que resolve problema de verdade';</span>
+      <div class="stats">
+        <div><b>3</b><span>equipes lideradas</span></div>
+        <div><b>7</b><span>agentes orquestrados</span></div>
+        <div><b>4</b><span>certificações</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lideranca">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">02 / Liderança</span><h2>Três equipes, um papel: liderar.</h2></div>
+      <div><p>Em cada uma, fiquei na frente da operação: organizando o time, conversando com quem vive o problema e levando a solução até a banca.</p><span class="term">ouvir → prototipar → entregar</span></div>
+    </div>
+    <div class="rows">
+      <article class="row reveal">
+        <span class="n">01</span>
+        <div><h3>Manual de Sobrevivência do Aluno <span class="badge">agora</span></h3>
+          <div class="org">Equipe M31 · TechX / Universidade CEUMA</div>
+          <p>Lidero a equipe e a operação, e faço o contato com os setores da universidade. Estamos fazendo um totem de localização pra orientar calouros e professores novos no campus, com base em entrevistas com os setores, mapa de empatia e benchmarking.</p></div>
+        <div class="tags"><span>Liderança</span><span>Pesquisa com usuários</span><span>Kanban</span><span>MVP</span></div>
+      </article>
+      <article class="row reveal">
+        <span class="n">02</span>
+        <div><h3>Kaizen DO · MILITECH</h3>
+          <div class="org">Vale · Estrada de Ferro Carajás · out. 2026</div>
+          <p>Uma semana dentro da Vale. Criamos uma régua de nivelamento de solda 360° que dá uma leitura objetiva e acende um LED quando a solda está dentro da tolerância. Visitamos o pátio, conversamos com o pessoal de campo, prototipamos em impressão 3D e apresentamos à banca.</p></div>
+        <div class="tags"><span>Liderança</span><span>Impressão 3D</span><span>Protótipo</span><span>Pitch</span></div>
+      </article>
+      <article class="row reveal">
+        <span class="n">03</span>
+        <div><h3>Acqua Inovare</h3>
+          <div class="org">Sebrae Startup Supernova · ago.–nov. 2026</div>
+          <p>Startup de monitoramento da água para comunidades pesqueiras da Grande São Luís. Liderei o time de 4 pessoas na modelagem do negócio e no pitch final, com 70h de trilhas formativas.</p></div>
+        <div class="tags"><span>Liderança</span><span>Modelagem de negócio</span><span>Pitch</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">03 / Projetos</span><h2>O que eu construo.</h2></div>
+      <div><p>Agentes, automações e produtos que estão rodando, com as tecnologias de cada um.</p><span class="term">ideia → agente → produção</span></div>
+    </div>
+    <div class="rows">
+      <article class="row reveal"><span class="n">01</span>
+        <div><h3>DL Company</h3><div class="org">Fundador e CEO · 2026 – hoje</div>
+        <p>Empresa de implementação de IA e criação de identidade visual. Faço agentes de atendimento no WhatsApp e no Instagram, automações de processos e CRM de leads, e cuido da marca do cliente. Fico na frente das vendas, dos requisitos, do contrato e da entrega.</p></div>
+        <div class="tags"><span>Meta API</span><span>WhatsApp</span><span>n8n</span><span>CRM</span><span>Identidade visual</span></div></article>
+      <article class="row reveal"><span class="n">02</span>
+        <div><h3>Hermes · Segundo Cérebro</h3><div class="org">Agente de IA pessoal · em uso diário</div>
+        <p>Agente que roda no meu PC e mantém minha base de conhecimento no Obsidian. Antes de responder, ele busca o contexto seguindo as ligações entre as notas (GraphRAG). Também está ligado ao Gmail, à Agenda e a outras ferramentas via MCP.</p></div>
+        <div class="tags"><span>LLMs</span><span>GraphRAG</span><span>MCP</span><span>Obsidian</span><span>Google APIs</span></div></article>
+      <article class="row reveal"><span class="n">03</span>
+        <div><h3>Empresa de agentes</h3><div class="org">Orquestração multiagente · 2026</div>
+        <p>Um time de 7 agentes com papéis definidos: gerente-geral, dev, design, teste, segurança, marketing e comercial. O gerente divide a tarefa, delega e revisa antes de entregar.</p></div>
+        <div class="tags"><span>Claude Code</span><span>Subagentes</span><span>Skills</span><span>Context engineering</span></div></article>
+      <article class="row reveal"><span class="n">04</span>
+        <div><h3>DV Finance</h3><div class="org">App de finanças pessoais · no ar</div>
+        <p>PWA em produção pra registrar gastos. Os lançamentos podem ser feitos direto pelos Atalhos do iPhone.</p></div>
+        <div class="tags"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>PWA</span></div></article>
+      <article class="row reveal"><span class="n">05</span>
+        <div><h3>American Serviços</h3><div class="org">Site institucional · freelance</div>
+        <p>Site de uma empresa de segurança eletrônica de São Luís que atua com licitações.</p></div>
+        <div class="tags"><span>Web</span><span>Design</span><span>Freelance</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="tecnologias">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">04 / Tecnologias</span><h2>Ferramentas do dia a dia.</h2></div>
+      <div><span class="term">stack.map(construir);</span></div>
+    </div>
+    <div class="stack reveal">
+      <div><h4>IA</h4><ul><li>Agentes de IA</li><li>Orquestração</li><li>Prompt engineering</li><li>Context engineering</li><li>GraphRAG / RAG</li><li>MCP</li><li>Claude Code</li></ul></div>
+      <div><h4>Automação</h4><ul><li>n8n</li><li>Webhooks</li><li>WhatsApp Cloud API</li><li>APIs REST</li><li>Google APIs</li><li>Kommo CRM</li></ul></div>
+      <div><h4>Web</h4><ul><li>Python</li><li>JavaScript</li><li>HTML e CSS</li><li>Next.js</li><li>Supabase</li><li>Vercel</li><li>Git</li></ul></div>
+      <div><h4>Negócio e design</h4><ul><li>Liderança</li><li>Contato com cliente</li><li>Identidade visual</li><li>Figma</li><li>Tráfego pago</li><li>Pitch</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">05 / Certificações</span><h2>Formação contínua.</h2></div>
+    </div>
+    <div class="certs">
+      <div class="cert reveal"><b>Sebrae Startup Supernova · 2ª temporada</b><span>Sebrae · 70h · 2026</span></div>
+      <div class="cert reveal"><b>Maratona de Programação TechX (Python)</b><span>Universidade CEUMA · 2026</span></div>
+      <div class="cert reveal"><b>OxyCamp: Figma, HTML, CSS e JavaScript</b><span>Seeds Tecnologia / Oxygeni Hub · 20h · destaque em CSS</span></div>
+      <div class="cert reveal"><b>Design de Experiência e Prototipação</b><span>TechX | Coursera · 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">06 / Contato</span><h2>Vamos conversar.</h2></div>
+      <div><p>Aberto a estágio e a projetos de IA e automação.</p><span class="term">proximo_passo: conversar();</span></div>
+    </div>
+    <div class="links">
+      <a href="mailto:davipduartee@gmail.com" class="reveal"><span class="ic">@</span><span><b>E-mail</b><small>davipduartee@gmail.com</small></span><span>↗</span></a>
+      <a href="https://www.linkedin.com/in/davi-pereira-duarte-987a04406" target="_blank" rel="noopener" class="reveal"><span class="ic">in</span><span><b>LinkedIn</b><small>Perfil profissional</small></span><span>↗</span></a>
+      <a href="https://github.com/davipduartee" target="_blank" rel="noopener" class="reveal"><span class="ic">GH</span><span><b>GitHub</b><small>Projetos e repositórios</small></span><span>↗</span></a>
+    </div>
+    <p style="margin-top:22px"><a href="assets/Curriculo_Davi_Pereira_Duarte.pdf" download style="color:#fff;font-weight:600">Baixar currículo em PDF ↓</a></p>
+  </div>
+</section>
 </main>
 
-<footer class="wrap mono">© 2026 Davi Pereira Duarte · feito à mão, com HTML, CSS e JS puro</footer>
+<footer><div class="wrap"><span>© 2026 Davi Pereira Duarte</span><span>HTML, CSS e JS puro</span></div></footer>
 
 <script>
-// fichas técnicas
-const projetos = [
-  {t:"DL Company",d:"Minha empresa de implementação de IA e identidade visual. Monto agentes de atendimento no WhatsApp e Instagram, automações de processos e CRM de leads, e cuido da marca do cliente. Fico na frente: vendas, requisitos, contrato e coordenação da entrega.",
-   s:[["papel","Fundador e CEO"],["desde","2026"],["stack","Meta API · n8n · CRM"],["foco","IA + marca"]]},
-  {t:"Hermes · Segundo Cérebro",d:"Meu agente de IA pessoal. Ele roda no meu PC, mantém minha base de conhecimento no Obsidian e busca o contexto por grafo antes de responder. Também está ligado ao Gmail, à Agenda e a outras ferramentas via MCP. O canal pelo WhatsApp está em implantação.",
-   s:[["tipo","agente pessoal"],["memória","GraphRAG · Obsidian"],["integra","Gmail · Agenda · MCP"],["status","em uso diário"]]},
-  {t:"Empresa de agentes",d:"Um time de agentes de IA com papéis definidos: gerente-geral, desenvolvedor, designer, testador, segurança, marketing e comercial. O orquestrador divide a tarefa, delega e revisa antes de entregar.",
-   s:[["agentes","7 papéis"],["padrão","orquestrador + subagentes"],["stack","Claude Code · skills"],["ano","2026"]]},
-  {t:"DV Finance",d:"Meu app de finanças pessoais, em produção. Os gastos podem ser lançados direto pelos Atalhos do iPhone.",
-   s:[["tipo","PWA"],["stack","Next.js · Supabase"],["deploy","Vercel"],["status","no ar"]]},
-  {t:"American Serviços",d:"Site institucional de uma empresa de segurança eletrônica de São Luís que atua com licitações. Feito como freelancer.",
-   s:[["tipo","site institucional"],["cliente","segurança eletrônica"],["modelo","freelance"],["ano","2026"]]},
-];
-const specs=document.getElementById('specs');
-projetos.forEach((p,i)=>{
-  const el=document.createElement('article');el.className='spec reveal';
-  el.innerHTML=`<div class="idx">${String(i+1).padStart(2,'0')}</div>
-  <div><h3>${p.t}</h3><p>${p.d}</p></div>
-  <dl>${p.s.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-  specs.appendChild(el);
-});
-
-// ticker
-const words=["agentes de IA","orquestração","context engineering","GraphRAG","MCP","n8n","liderança","identidade visual","automação"];
-document.getElementById('tk').innerHTML=[...words,...words].map(w=>`<span>${w} ✦</span>`).join('');
-
-// grafo de orquestração
-const svg=document.getElementById('g'),NS="http://www.w3.org/2000/svg";
-const C={x:200,y:150};
-const ags=["dev","design","teste","segurança","marketing","comercial"];
-const pos=ags.map((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/ags.length;return{n,x:C.x+Math.cos(a)*115,y:C.y+Math.sin(a)*105}});
-const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
-pos.forEach(p=>mk('line',{x1:C.x,y1:C.y,x2:p.x,y2:p.y,stroke:'#3a342c','stroke-width':1.5,'stroke-dasharray':'4 5'}));
-const nodes=pos.map(p=>{
-  const c=mk('circle',{cx:p.x,cy:p.y,r:22,fill:'#221e19',stroke:'#5a5246','stroke-width':1.5});
-  const t=mk('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-family':'JetBrains Mono','font-size':9,fill:'#cfc6b6'});t.textContent=p.n;
-  return c;
-});
-mk('circle',{cx:C.x,cy:C.y,r:34,fill:'#ff4d1a'});
-const ct=mk('text',{x:C.x,y:C.y+4,'text-anchor':'middle','font-family':'JetBrains Mono','font-size':10,'font-weight':600,fill:'#16130f'});ct.textContent='gerente';
-const pulse=mk('circle',{r:5,fill:'#ffb21a',cx:C.x,cy:C.y});
-
-const tasks=[["dev","implementar integração com WhatsApp"],["design","ajustar tela no celular"],["teste","rodar fluxo como cliente"],["segurança","checar chaves expostas"],["marketing","escrever copy do anúncio"],["comercial","follow-up com lead"]];
-const log=document.getElementById('log');let lines=[];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function step(k){
-  const [ag,task]=tasks[k%tasks.length];const i=ags.indexOf(ag);const p=pos[i];
-  nodes.forEach(n=>n.setAttribute('stroke','#5a5246'));
-  nodes[i].setAttribute('stroke','#ffb21a');
-  lines.unshift(`<b>gerente →</b> ${ag}: ${task}`);lines=lines.slice(0,3);log.innerHTML=lines.join('<br>');
-  if(reduce)return;
-  const t0=performance.now();
-  (function anim(t){const f=Math.min((t-t0)/700,1);pulse.setAttribute('cx',C.x+(p.x-C.x)*f);pulse.setAttribute('cy',C.y+(p.y-C.y)*f);if(f<1)requestAnimationFrame(anim)})(t0);
-}
-let k=0;step(k++);setInterval(()=>step(k++),1800);
-
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+const top_=document.getElementById('top'),b=document.getElementById('burger');
+b.addEventListener('click',()=>{const o=top_.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{top_.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
